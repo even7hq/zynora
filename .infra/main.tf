@@ -1,7 +1,7 @@
 # The shared module lives on the Forgejo VM and publishes this repo on the host below.
 # docker-compose.yml stays at the repo root. Dokploy does not deploy this repo.
-# Today the host is the VM where Dokploy is installed.
-# The Dokploy container name is removed after the image build, before the new one starts.
+# The host is the Hetzner landing-pages origin. Caddy maps Host zynora.svs.e7.dev
+# to 127.0.0.1:8091.
 
 module "docs" {
   source = "/opt/forgejo/compose-ssh"
@@ -21,9 +21,9 @@ module "docs" {
     ".infra/*",
   ]
 
-  ssh_host        = "100.89.216.29"
+  ssh_host        = "100.89.254.22"
   ssh_identity    = "/etc/forgejo-runner/dokploy-deploy"
-  remote_dir      = "/home/ubuntu/even7/zynora"
+  remote_dir      = "/home/ubuntu/landing-pages/zynora"
   compose_project = "zynora-docs"
-  old_container   = "zynora-640lwe-zynora-docs-1"
+  old_container   = ""
 }

@@ -1,4 +1,4 @@
-# State for the Zynora docs site. The container runs on the Dokploy VM.
+# State for the Zynora docs site. The container runs on the landing-pages VM.
 # Atlantis inits this with `terraform init -input=false`, so the backend
 # block has to carry the bucket. The Atlantis role can write this key.
 
